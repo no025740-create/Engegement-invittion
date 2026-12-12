@@ -1,0 +1,334 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdelrahman & Nouran | Engagement Invitation</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --burgundy-dark: #3b0811;
+            --burgundy-main: #5c0d1b;
+            --burgundy-light: #7a1326;
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --cream: #faf6f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--burgundy-dark);
+            color: var(--cream);
+            font-family: 'Cormorant Garamond', serif;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        /* --- Page 1: Interactive Envelope --- */
+        #envelope-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: radial-gradient(circle at center, var(--burgundy-light), var(--burgundy-dark));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+
+        #envelope-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            background-color: var(--burgundy-main);
+            border: 2px solid var(--gold);
+            border-radius: 8px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.4s ease;
+        }
+
+        .envelope-wrapper:hover {
+            transform: scale(1.03);
+        }
+
+        /* Envelope Flap Lines */
+        .envelope-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 158px solid transparent;
+            border-right: 158px solid transparent;
+            border-top: 120px solid #4a0a16;
+            border-radius: 6px 6px 0 0;
+        }
+
+        /* Wax Seal */
+        .wax-seal {
+            position: relative;
+            z-index: 2;
+            width: 85px;
+            height: 85px;
+            background: radial-gradient(circle at 30% 30%, #e6c252, #b58d1d);
+            border-radius: 50%;
+            border: 3px solid #f7e39c;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.5), inset 0 0 10px rgba(0,0,0,0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--burgundy-dark);
+            letter-spacing: 1px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.07); }
+            100% { transform: scale(1); }
+        }
+
+        .tap-hint {
+            margin-top: 25px;
+            font-family: 'Cinzel', serif;
+            color: var(--gold-light);
+            font-size: 0.95rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* --- Main Content Sections --- */
+        .section {
+            min-height: 100vh;
+            padding: 60px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+            background: radial-gradient(circle at center, var(--burgundy-main) 0%, var(--burgundy-dark) 100%);
+        }
+
+        .card-border {
+            max-width: 600px;
+            width: 100%;
+            padding: 45px 25px;
+            border: 1px solid var(--gold);
+            position: relative;
+            background: rgba(59, 8, 17, 0.4);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .card-border::before {
+            content: '';
+            position: absolute;
+            top: 6px; left: 6px; right: 6px; bottom: 6px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            pointer-events: none;
+        }
+
+        .subtitle {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .names {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.8rem;
+            color: var(--gold-light);
+            line-height: 1.2;
+            margin: 15px 0;
+            font-weight: normal;
+        }
+
+        .ampersand {
+            font-size: 2.5rem;
+            color: var(--gold);
+            display: block;
+            margin: -5px 0;
+        }
+
+        .invite-text {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin: 20px 0;
+            color: var(--cream);
+        }
+
+        .divider {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin: 20px 0;
+            letter-spacing: 8px;
+        }
+
+        /* Date Styling */
+        .date-box {
+            margin: 25px 0;
+            padding: 20px 0;
+            border-top: 1px solid rgba(212, 175, 55, 0.5);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.5);
+        }
+
+        .day-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+            color: var(--gold);
+        }
+
+        .date-number {
+            font-family: 'Cinzel', serif;
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: var(--cream);
+            margin: 5px 0;
+        }
+
+        .time-text {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            color: var(--gold-light);
+            margin-top: 8px;
+        }
+
+        /* --- Page 3: Countdown --- */
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .time-unit {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--gold);
+            padding: 15px 5px;
+            border-radius: 4px;
+        }
+
+        .time-unit span {
+            display: block;
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold-light);
+        }
+
+        .time-unit label {
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        /* --- Page 4: Location Button --- */
+        .map-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 14px 32px;
+            background-color: var(--gold);
+            color: var(--burgundy-dark);
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            text-decoration: none;
+            text-transform: uppercase;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .map-btn:hover {
+            background-color: var(--gold-light);
+            transform: translateY(-2px);
+        }
+
+        .scroll-hint {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: var(--gold);
+            letter-spacing: 2px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(6px); }
+        }
+
+        @media (max-width: 480px) {
+            .names { font-size: 3rem; }
+            .time-unit span { font-size: 1.5rem; }
+            .envelope-wrapper { width: 280px; height: 190px; }
+            .envelope-wrapper::before { border-left-width: 138px; border-right-width: 138px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PAGE 1: ENVELOPE -->
+    <div id="envelope-screen" onclick="openInvitation()">
+        <div class="subtitle">A Special Invitation</div>
+        <div class="envelope-wrapper">
+            <div class="wax-seal">A&amp;N</div>
+        </div>
+        <div class="tap-hint">Tap the seal to open</div>
+    </div>
+
+    <!-- PAGE 2: ENGAGEMENT INVITATION & DATE -->
+    <section class="section">
+        <div class="card-border">
+            <div class="subtitle">Together With Their Families</div>
+            <h1 class="names">
+                Abdelrahman
+                <span class="ampersand">&amp;</span>
+                Nouran
+            </h1>
+            <div class="divider">✦ ♥ ✦</div>
+            <p class="invite-text">
+                Joyfully invite you to celebrate<br>
+                their Engagement Party
+            </p>
+            <div class="date-box">
+                <div class="day-name">THURSDAY</div>
+                <div class="date-number">04 FEBRUARY 2027</div>
+                <div class="time-text">AT 7:00 PM</div>
+            </div>
+            <div class="scroll-hint">Scroll Down ⌄</div>
+        </div>
+    </section>
+
+    <!-- PAGE 3: COUNTDOWN -->
+    <section class="section">
+        <div class="card-border">
